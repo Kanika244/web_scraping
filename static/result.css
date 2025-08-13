@@ -1,0 +1,107 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: url('/static/images/image.png') no-repeat center center fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container for the table */
+.container {
+    background:rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 1200px;
+    text-align: center;
+    overflow-x: auto;
+}
+
+/* Table Styling */
+.table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background:rgba(255, 255, 255, 0.102);
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+    vertical-align: top;
+}
+
+/* Column width adjustments */
+th:nth-child(1) { width: 10%; } /* Page Number */
+th:nth-child(2) { width: 20%; } /* URL */
+th:nth-child(3) { width: 35%; } /* Headings */
+th:nth-child(4) { width: 35%; } /* Links */
+
+th {
+    background: #031c36;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+td {
+    color: #333;
+}
+
+/* Style lists inside the table */
+td ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+td ul li {
+    text-align: left;
+    padding: 4px 0;
+}
+
+/* Style links */
+td a {
+    color: #031528;
+    text-decoration: none;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+td a:hover {
+    text-decoration: underline;
+}
+
+/* Zebra striping for table rows */
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* Responsive Table */
+@media (max-width: 768px) {
+    th, td {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+}

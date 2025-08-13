@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Scraped Results</title>
+    <link rel="stylesheet" href="/static/result.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Scraped Data</h1>
+        {% if results %}
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Page Number</th>
+                        <th>URL</th>
+                        <th>Headings</th>
+                        <th>Links</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ result.page_number }}</td>
+                        <td><a href="{{ result.url }}" target="_blank">{{ result.url }}</a></td>
+                        <td>
+                            <ul>
+                                {% for heading in result.headings %}
+                                    <li>{{ heading }}</li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+                        <td>
+                            <ul>
+                                {% for link in result.links %}
+                                    <li><a href="{{ link }}" target="_blank">{{ link }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>No data scraped yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
